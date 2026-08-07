@@ -8,30 +8,34 @@ side by side: the history *is* the tutorial. The running app renders this same R
 animated bento-grid guide on its home page, so the docs and the demo can never drift apart.
 
 ```
-vite-react-webapi-template/
-├── client/        Vite + React + TS + Tailwind + shadcn/ui (+ Playwright e2e tests)
-├── server/        ASP.NET Core minimal Web API (.NET 10)
-├── npm-run/       Launch path 1 — npm run dev:all (concurrently)
-└── ConsoleHost/   Launch path 2 — .NET console orchestrator (F5 in VS / VS Code)
+vite-react-webapi-template/   (branch: console-host — the .NET orchestrator version)
+├── client/             Vite + React + TS + Tailwind + shadcn/ui (+ Playwright e2e tests)
+├── server/             ASP.NET Core minimal Web API (.NET 10)
+└── ConsoleHost.csproj  Launch path — .NET console orchestrator (F5 in VS / VS Code)
 ```
 
-## Two ways to run it
+## Two versions, two branches
 
-Same app, two clearly-labeled launch paths — pick whichever matches your habitat. Both
-serve the client at [http://localhost:5173](http://localhost:5173) with `/api` proxied to
-the server on 5170, and both stop cleanly with one Ctrl+C (or the IDE stop button).
+Same app, one launch path per branch — pick whichever matches your habitat. Both serve the
+client at [http://localhost:5173](http://localhost:5173) with `/api` proxied to the server
+on 5170, and both stop cleanly with one Ctrl+C (or the IDE stop button).
+
+- **`console-host` (this branch)** — IDE-first, .NET convention: a `ConsoleHost` console
+  app at the repo root orchestrates both processes; F5 it from Visual Studio or VS Code.
+- **`main`** — terminal-first, JS convention: a root `package.json` runs Vite and
+  `dotnet watch` together via `concurrently`.
 
 ```bash
-# Path 1 — npm-run/ (terminal-first, JS convention)
-cd npm-run && npm install && npm run dev:all
-
-# Path 2 — ConsoleHost/ (IDE-first, .NET convention)
-dotnet run --project ConsoleHost
-#   …or open vite-react-webapi-template.sln and F5 ConsoleHost
+# this branch
+dotnet run
+#   …or open vite-react-webapi-template.slnx and F5 ConsoleHost
 #   …or VS Code: Run → "ConsoleHost (client + server)"
+
+# the npm run version
+git switch main
 ```
 
-Prerequisites: Node 22+, .NET 10 SDK. First run: `npm install` in `client/` too.
+Prerequisites: Node 22+, .NET 10 SDK. First run: `npm install` in `client/`.
 
 ## Step 1 — Init the repo
 
@@ -259,32 +263,27 @@ const guide = parseGuide(readmeRaw)
 
 ![The bento guide — this README rendered as an animated card grid](client/public/screenshots/guide.png)
 
-## Step 14 — Launch path 1: npm-run/
+## Step 14 — The other version: branch main
 
-The JavaScript-native way to start everything, in a folder named by JavaScript convention
-(kebab-case). `concurrently` runs Vite and `dotnet watch` side by side with prefixed,
-color-coded output, and `--kill-others` means one Ctrl+C stops both.
+The JavaScript-native launch path lives on the `main` branch. There, this branch's
+ConsoleHost project is replaced by a root `package.json`: `concurrently` runs Vite and
+`dotnet watch` side by side with prefixed, color-coded output, and `--kill-others` means
+one Ctrl+C stops both.
 
 ```bash
-cd npm-run
-npm install   # once
-npm run dev:all
+git switch main
+npm install && npm run dev:all
 ```
 
-```json
-"dev:all": "concurrently -n client,server -c cyan,magenta --kill-others \
-  \"npm --prefix ../client run dev\" \"dotnet watch --project ../server\""
-```
+## Step 15 — Launch path: ConsoleHost
 
-## Step 15 — Launch path 2: ConsoleHost/
-
-The IDE-native way, in a folder named by .NET convention (PascalCase). ConsoleHost is a
-~100-line console app that starts the server and the Vite client as child processes,
-relays their output with colored prefixes, and — the part naive orchestrators get wrong —
-kills **both process trees** on Ctrl+C, on SIGTERM (what IDEs send on "stop"), and when
-either child dies on its own. A solution file ties it together: open
-`vite-react-webapi-template.sln` in Visual Studio and F5 ConsoleHost, or use the
-"ConsoleHost (client + server)" launch config in VS Code.
+The IDE-native way, .NET convention. ConsoleHost is a ~100-line console app at the repo
+root that starts the server and the Vite client as child processes, relays their output
+with colored prefixes, and — the part naive orchestrators get wrong — kills **both process
+trees** on Ctrl+C, on SIGTERM (what IDEs send on "stop"), and when either child dies on
+its own. A solution file ties it together: open `vite-react-webapi-template.slnx` in
+Visual Studio and F5 ConsoleHost, or use the "ConsoleHost (client + server)" launch config
+in VS Code.
 
 ```csharp
 using var sigterm = PosixSignalRegistration.Create(PosixSignal.SIGTERM, ctx =>

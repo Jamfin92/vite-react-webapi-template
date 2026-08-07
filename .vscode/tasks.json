@@ -5,17 +5,8 @@
       "label": "build ConsoleHost",
       "type": "shell",
       "command": "dotnet",
-      "args": ["build", "${workspaceFolder}/ConsoleHost/ConsoleHost.csproj"],
+      "args": ["build", "${workspaceFolder}/ConsoleHost.csproj"],
       "problemMatcher": "$msCompile"
-    },
-    {
-      "label": "dev:all (npm-run)",
-      "type": "shell",
-      "command": "npm",
-      "args": ["run", "dev:all"],
-      "options": { "cwd": "${workspaceFolder}/npm-run" },
-      "isBackground": true,
-      "problemMatcher": []
     }
   ]
 }

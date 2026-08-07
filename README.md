@@ -99,3 +99,20 @@ export default defineConfig({ plugins: [react(), tailwindcss()] })
 /* src/index.css — the entire file */
 @import "tailwindcss";
 ```
+
+## Step 6 — Initialize shadcn/ui
+
+shadcn/ui is not an npm dependency — it copies component source into your repo so you own
+and can edit every line. Init needs the `@/` path alias in three places (both tsconfigs and
+the Vite resolver), then the CLI writes `components.json`, `src/lib/utils.ts`, and a full
+oklch theme (light + dark) into `index.css`.
+
+```bash
+# tsconfig.json + tsconfig.app.json          vite.config.ts
+"paths": { "@/*": ["./src/*"] }              alias: { '@': path.resolve(__dirname, './src') }
+
+npx shadcn@latest init -y -b radix -p nova
+```
+
+One trap worth recording: TypeScript 6 deprecates `baseUrl`. Older shadcn guides say to add
+it — don't. `paths` alone resolves relative to the tsconfig and builds clean.

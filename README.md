@@ -78,3 +78,24 @@ useEffect(() => {
   return () => controller.abort()
 }, [url])
 ```
+
+## Step 5 — Add Tailwind CSS v4
+
+Tailwind v4 needs no `tailwind.config.js` for a Vite app: install two packages, register the
+Vite plugin, and replace the scaffold CSS with a single import. Tailwind is a prerequisite
+for shadcn/ui, which styles its components entirely with utility classes.
+
+```bash
+npm install tailwindcss @tailwindcss/vite
+```
+
+```ts
+// vite.config.ts
+import tailwindcss from '@tailwindcss/vite'
+export default defineConfig({ plugins: [react(), tailwindcss()] })
+```
+
+```css
+/* src/index.css — the entire file */
+@import "tailwindcss";
+```

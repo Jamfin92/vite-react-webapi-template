@@ -12,7 +12,8 @@ vite-react-webapi-template/
 ├── client/        Vite + React + TS + Tailwind + shadcn/ui
 ├── server/        ASP.NET Core minimal Web API (.NET 10)
 ├── npm-run/       Launch path 1 — npm run dev:all (concurrently)
-└── ConsoleHost/   Launch path 2 — .NET console orchestrator (F5 in VS / VS Code)
+├── ConsoleHost/   Launch path 2 — .NET console orchestrator (F5 in VS / VS Code)
+└── e2e/           Playwright end-to-end tests + docs screenshots
 ```
 
 ## Two ways to run it
@@ -283,4 +284,26 @@ using var sigterm = PosixSignalRegistration.Create(PosixSignal.SIGTERM, ctx =>
     StopAll();               // Kill(entireProcessTree: true) on both children
     Environment.Exit(0);
 });
+```
+
+## Step 16 — Playwright end-to-end tests
+
+`e2e/` drives every page in a real browser. Playwright's `webServer` array owns the app
+lifecycle — it boots the .NET server and the Vite client before the first test (or reuses
+ones already running). Writing the tests immediately paid for itself: querying by
+*accessible role* exposed that the guide's card titles weren't real headings and the
+pagination links, lacking `href`s, had no link role at all. Both were app bugs, both fixed.
+The suite also captures this README's screenshots: `npm run shots`.
+
+```bash
+cd e2e && npm install && npx playwright install chromium
+npm test
+```
+
+```ts
+// e2e/playwright.config.ts
+webServer: [
+  { command: 'dotnet run --project ../server', url: 'http://localhost:5170/api/hello' },
+  { command: 'npm --prefix ../client run dev', url: 'http://localhost:5173' },
+]
 ```

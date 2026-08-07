@@ -77,7 +77,9 @@ export function GuidePage() {
         <motion.div className="lg:col-span-4" {...cardMotion(0)}>
           <Card className="h-full">
             <CardHeader>
-              <CardTitle className="text-base">About this template</CardTitle>
+              <CardTitle className="text-base">
+                <h2>About this template</h2>
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <MarkdownBlocks blocks={guide.intro} />
@@ -96,7 +98,9 @@ export function GuidePage() {
                     Step {section.step}
                   </span>
                 )}
-                <CardTitle className="text-base">{section.title}</CardTitle>
+                <CardTitle className="text-base">
+                  <h2>{section.title}</h2>
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <MarkdownBlocks blocks={section.blocks} />

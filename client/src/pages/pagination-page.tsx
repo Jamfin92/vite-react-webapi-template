@@ -29,7 +29,12 @@ export function PaginationPage() {
   // re-runs off its dependency and aborts any stale request. No paging effect.
   const result = useApi<PackagePage>(`/api/packages?page=${page}`)
 
-  const goTo = (next: number) => setSearchParams({ page: String(next) })
+  // Real hrefs keep these semantically links (middle-click, a11y role); the
+  // click handler intercepts normal navigation for the SPA path.
+  const goTo = (next: number) => (event: React.MouseEvent) => {
+    event.preventDefault()
+    setSearchParams({ page: String(next) })
+  }
 
   return (
     <section className="space-y-6">
@@ -66,29 +71,25 @@ export function PaginationPage() {
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
-                onClick={() => goTo(page - 1)}
+                href={`?page=${page - 1}`}
+                onClick={goTo(page - 1)}
                 aria-disabled={page <= 1}
-                className={page <= 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+                className={page <= 1 ? 'pointer-events-none opacity-50' : ''}
               />
             </PaginationItem>
             {Array.from({ length: result.data.totalPages }, (_, i) => i + 1).map((n) => (
               <PaginationItem key={n}>
-                <PaginationLink
-                  isActive={n === page}
-                  onClick={() => goTo(n)}
-                  className="cursor-pointer"
-                >
+                <PaginationLink isActive={n === page} href={`?page=${n}`} onClick={goTo(n)}>
                   {n}
                 </PaginationLink>
               </PaginationItem>
             ))}
             <PaginationItem>
               <PaginationNext
-                onClick={() => goTo(page + 1)}
+                href={`?page=${page + 1}`}
+                onClick={goTo(page + 1)}
                 aria-disabled={page >= result.data.totalPages}
-                className={
-                  page >= result.data.totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'
-                }
+                className={page >= result.data.totalPages ? 'pointer-events-none opacity-50' : ''}
               />
             </PaginationItem>
           </PaginationContent>

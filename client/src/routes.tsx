@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { GuidePage } from '@/pages/guide-page'
 import { CarouselPage } from '@/pages/carousel-page'
+import { FormPage } from '@/pages/form-page'
 
 export type AppRoute = {
   path: string
@@ -16,4 +17,5 @@ export type AppRoute = {
 export const routes: AppRoute[] = [
   { path: '/', label: 'Guide', Component: GuidePage },
   { path: '/carousel', label: 'Carousel', Component: CarouselPage },
+  { path: '/form', label: 'Form', Component: FormPage },
 ]

@@ -158,3 +158,27 @@ useEffect(() => {
   return () => { api.off('select', onSelect) }
 }, [api])
 ```
+
+## Step 10 — Example: form
+
+react-hook-form owns field state, zod owns the rules, shadcn `Field` components own the
+markup, and the minimal API re-validates on POST — the client check is a convenience, the
+server check is the boundary. Note what is *absent*: no `useEffect`. Submission is a user
+event, so the network call lives in the submit handler and its outcome in one `useState`.
+
+```tsx
+const contactSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters.'),
+  email: z.email('Enter a valid email address.'),
+  topic: z.enum(['bug', 'feature', 'question']),
+  message: z.string().min(10, 'Message must be at least 10 characters.'),
+})
+
+const form = useForm<ContactForm>({ resolver: zodResolver(contactSchema), ... })
+```
+
+```csharp
+app.MapPost("/api/contact", (ContactRequest contact) =>
+    errors.Count > 0 ? Results.ValidationProblem(errors)
+                     : Results.Ok(new { ReceivedAt = DateTimeOffset.UtcNow }));
+```

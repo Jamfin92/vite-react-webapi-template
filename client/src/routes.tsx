@@ -3,6 +3,7 @@ import { GuidePage } from '@/pages/guide-page'
 import { CarouselPage } from '@/pages/carousel-page'
 import { FormPage } from '@/pages/form-page'
 import { PaginationPage } from '@/pages/pagination-page'
+import { DosDontsPage } from '@/pages/dos-donts-page'
 
 export type AppRoute = {
   path: string
@@ -20,4 +21,5 @@ export const routes: AppRoute[] = [
   { path: '/carousel', label: 'Carousel', Component: CarouselPage },
   { path: '/form', label: 'Form', Component: FormPage },
   { path: '/pagination', label: 'Pagination', Component: PaginationPage },
+  { path: '/dos-donts', label: "Dos & Don'ts", Component: DosDontsPage },
 ]

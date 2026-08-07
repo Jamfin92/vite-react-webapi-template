@@ -201,3 +201,18 @@ var items = Packages.All.Skip((page - 1) * pageSize).Take(pageSize);
 const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1)
 const result = useApi<PackagePage>(`/api/packages?page=${page}`)
 ```
+
+## Step 12 — Example: React dos & don'ts
+
+A page of don't/do pairs, mostly about `useEffect` — where React code (human- and
+AI-written alike) goes wrong first. The template holds itself to its own rules: exactly two
+effects in the whole app — the abort-safe fetch in `useApi` and the embla subscription in
+the carousel — and both synchronize with an external system, which is the test an effect
+must pass. Everything else is derived-during-render values and event handlers.
+
+```
+Ask of every useEffect:
+1. External system involved?      If no  — delete it.
+2. Cleanup present?               If no  — write it.
+3. Could an event handler do it?  If yes — move it.
+```

@@ -2,18 +2,11 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "build ConsoleHost",
-      "type": "shell",
-      "command": "dotnet",
-      "args": ["build", "${workspaceFolder}/ConsoleHost/ConsoleHost.csproj"],
-      "problemMatcher": "$msCompile"
-    },
-    {
-      "label": "dev:all (npm-run)",
+      "label": "dev:all",
       "type": "shell",
       "command": "npm",
       "args": ["run", "dev:all"],
-      "options": { "cwd": "${workspaceFolder}/npm-run" },
+      "options": { "cwd": "${workspaceFolder}" },
       "isBackground": true,
       "problemMatcher": []
     }

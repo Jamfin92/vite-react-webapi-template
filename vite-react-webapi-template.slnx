@@ -1,6 +1,0 @@
-<Solution>
-  <Folder Name="/server/">
-    <Project Path="server/Server.csproj" />
-  </Folder>
-  <Project Path="ConsoleHost/ConsoleHost.csproj" />
-</Solution>

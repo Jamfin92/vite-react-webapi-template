@@ -1,0 +1,11 @@
+{
+  "name": "vite-react-webapi-template",
+  "private": true,
+  "description": "npm-run branch: launch client + server together with npm run dev:all",
+  "scripts": {
+    "dev:all": "concurrently -n client,server -c cyan,magenta --kill-others \"npm --prefix client run dev\" \"dotnet watch --project server\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

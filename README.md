@@ -43,3 +43,14 @@ app.MapGet("/api/hello", () => new { Message = "Hello from ASP.NET Core minimal 
 
 app.Run();
 ```
+
+## Step 3 — Scaffold the client
+
+The official Vite React + TypeScript template, unmodified. Vite is the build tool; React is
+the UI library; TypeScript catches the mistakes the compiler can catch so reviews can focus
+on the ones it can't.
+
+```bash
+npm create vite@latest client -- --template react-ts
+cd client && npm install
+```

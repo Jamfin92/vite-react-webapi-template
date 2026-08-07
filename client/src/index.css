@@ -60,7 +60,7 @@
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --muted-foreground: oklch(0.52 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.577 0.245 27.325);
@@ -115,6 +115,52 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Display modes — applied via data-mode on <html>: day (:root), noon, evening, night (.dark).
+   Evening and night also carry the .dark class so dark: variants apply.
+   Noon: light corners, muted main elements. Evening: muted corners, dark main elements.
+   Each style profile below ships its own noon/evening shift. Default drifts warm (amber dusk). */
+
+:root[data-mode="noon"] {
+    --background: oklch(0.988 0.005 90);
+    --foreground: oklch(0.27 0.008 90);
+    --card: oklch(0.962 0.008 90);
+    --card-foreground: oklch(0.27 0.008 90);
+    --popover: oklch(0.962 0.008 90);
+    --popover-foreground: oklch(0.27 0.008 90);
+    --primary: oklch(0.37 0.012 90);
+    --primary-foreground: oklch(0.985 0.004 90);
+    --secondary: oklch(0.925 0.01 90);
+    --secondary-foreground: oklch(0.3 0.01 90);
+    --muted: oklch(0.935 0.01 90);
+    --muted-foreground: oklch(0.44 0.01 90);
+    --accent: oklch(0.92 0.012 90);
+    --accent-foreground: oklch(0.3 0.01 90);
+    --border: oklch(0.895 0.01 90);
+    --input: oklch(0.895 0.01 90);
+    --ring: oklch(0.6 0.012 90);
+}
+
+:root[data-mode="evening"] {
+    --background: oklch(0.44 0.022 60);
+    --foreground: oklch(0.97 0.008 80);
+    --card: oklch(0.26 0.02 55);
+    --card-foreground: oklch(0.97 0.008 80);
+    --popover: oklch(0.24 0.02 55);
+    --popover-foreground: oklch(0.97 0.008 80);
+    --primary: oklch(0.88 0.06 75);
+    --primary-foreground: oklch(0.24 0.03 60);
+    --secondary: oklch(0.35 0.022 55);
+    --secondary-foreground: oklch(0.97 0.008 80);
+    --muted: oklch(0.33 0.02 55);
+    --muted-foreground: oklch(0.85 0.03 75);
+    --accent: oklch(0.37 0.025 60);
+    --accent-foreground: oklch(0.97 0.008 80);
+    --destructive: oklch(0.87 0.08 30);
+    --border: oklch(1 0 0 / 16%);
+    --input: oklch(1 0 0 / 20%);
+    --ring: oklch(0.72 0.05 70);
 }
 
 /* Style profiles — applied via data-theme on <html>; "default" is :root above. */
@@ -188,6 +234,49 @@
     --sidebar-ring: oklch(0.6 0.1 250);
 }
 
+/* Enterprise noon: steel wash. Enterprise evening: slate-blue dusk. */
+
+:root[data-theme="enterprise"][data-mode="noon"] {
+    --background: oklch(0.975 0.007 245);
+    --foreground: oklch(0.28 0.035 255);
+    --card: oklch(0.945 0.012 248);
+    --card-foreground: oklch(0.28 0.035 255);
+    --popover: oklch(0.945 0.012 248);
+    --popover-foreground: oklch(0.28 0.035 255);
+    --primary: oklch(0.44 0.08 253);
+    --primary-foreground: oklch(0.98 0.005 250);
+    --secondary: oklch(0.9 0.02 248);
+    --secondary-foreground: oklch(0.3 0.04 255);
+    --muted: oklch(0.92 0.016 248);
+    --muted-foreground: oklch(0.43 0.035 253);
+    --accent: oklch(0.9 0.022 250);
+    --accent-foreground: oklch(0.3 0.05 255);
+    --border: oklch(0.87 0.016 248);
+    --input: oklch(0.87 0.016 248);
+    --ring: oklch(0.58 0.07 250);
+}
+
+:root[data-theme="enterprise"][data-mode="evening"] {
+    --background: oklch(0.42 0.04 255);
+    --foreground: oklch(0.965 0.008 250);
+    --card: oklch(0.25 0.032 255);
+    --card-foreground: oklch(0.965 0.008 250);
+    --popover: oklch(0.23 0.032 255);
+    --popover-foreground: oklch(0.965 0.008 250);
+    --primary: oklch(0.82 0.08 245);
+    --primary-foreground: oklch(0.2 0.03 255);
+    --secondary: oklch(0.34 0.032 255);
+    --secondary-foreground: oklch(0.965 0.008 250);
+    --muted: oklch(0.32 0.03 255);
+    --muted-foreground: oklch(0.85 0.03 248);
+    --accent: oklch(0.36 0.035 253);
+    --accent-foreground: oklch(0.965 0.008 250);
+    --destructive: oklch(0.86 0.08 25);
+    --border: oklch(1 0 0 / 16%);
+    --input: oklch(1 0 0 / 20%);
+    --ring: oklch(0.7 0.06 248);
+}
+
 :root[data-theme="modern"] {
     --background: oklch(0.985 0.005 300);
     --foreground: oklch(0.21 0.04 300);
@@ -203,7 +292,7 @@
     --muted-foreground: oklch(0.5 0.04 300);
     --accent: oklch(0.93 0.035 295);
     --accent-foreground: oklch(0.35 0.12 295);
-    --destructive: oklch(0.6 0.24 15);
+    --destructive: oklch(0.54 0.22 15);
     --border: oklch(0.9 0.02 300);
     --input: oklch(0.9 0.02 300);
     --ring: oklch(0.6 0.2 295);
@@ -255,6 +344,49 @@
     --sidebar-accent-foreground: oklch(0.96 0.01 300);
     --sidebar-border: oklch(1 0 0 / 12%);
     --sidebar-ring: oklch(0.62 0.16 295);
+}
+
+/* Modern noon: lavender wash. Modern evening: magenta dusk. */
+
+:root[data-theme="modern"][data-mode="noon"] {
+    --background: oklch(0.975 0.012 300);
+    --foreground: oklch(0.28 0.05 300);
+    --card: oklch(0.945 0.02 300);
+    --card-foreground: oklch(0.28 0.05 300);
+    --popover: oklch(0.945 0.02 300);
+    --popover-foreground: oklch(0.28 0.05 300);
+    --primary: oklch(0.5 0.19 295);
+    --primary-foreground: oklch(0.98 0.008 300);
+    --secondary: oklch(0.9 0.045 185);
+    --secondary-foreground: oklch(0.3 0.05 190);
+    --muted: oklch(0.93 0.022 300);
+    --muted-foreground: oklch(0.44 0.05 298);
+    --accent: oklch(0.91 0.032 295);
+    --accent-foreground: oklch(0.34 0.1 295);
+    --border: oklch(0.88 0.026 300);
+    --input: oklch(0.88 0.026 300);
+    --ring: oklch(0.6 0.14 295);
+}
+
+:root[data-theme="modern"][data-mode="evening"] {
+    --background: oklch(0.4 0.06 320);
+    --foreground: oklch(0.97 0.008 310);
+    --card: oklch(0.24 0.05 312);
+    --card-foreground: oklch(0.97 0.008 310);
+    --popover: oklch(0.22 0.05 312);
+    --popover-foreground: oklch(0.97 0.008 310);
+    --primary: oklch(0.82 0.12 315);
+    --primary-foreground: oklch(0.2 0.04 312);
+    --secondary: oklch(0.42 0.085 190);
+    --secondary-foreground: oklch(0.97 0.01 190);
+    --muted: oklch(0.31 0.05 312);
+    --muted-foreground: oklch(0.85 0.04 315);
+    --accent: oklch(0.34 0.055 315);
+    --accent-foreground: oklch(0.97 0.008 310);
+    --destructive: oklch(0.87 0.09 20);
+    --border: oklch(1 0 0 / 16%);
+    --input: oklch(1 0 0 / 20%);
+    --ring: oklch(0.7 0.1 312);
 }
 
 @layer base {

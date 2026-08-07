@@ -247,3 +247,22 @@ npm run dev:all
 "dev:all": "concurrently -n client,server -c cyan,magenta --kill-others \
   \"npm --prefix ../client run dev\" \"dotnet watch --project ../server\""
 ```
+
+## Step 15 — Launch path 2: ConsoleHost/
+
+The IDE-native way, in a folder named by .NET convention (PascalCase). ConsoleHost is a
+~100-line console app that starts the server and the Vite client as child processes,
+relays their output with colored prefixes, and — the part naive orchestrators get wrong —
+kills **both process trees** on Ctrl+C, on SIGTERM (what IDEs send on "stop"), and when
+either child dies on its own. A solution file ties it together: open
+`vite-react-webapi-template.sln` in Visual Studio and F5 ConsoleHost, or use the
+"ConsoleHost (client + server)" launch config in VS Code.
+
+```csharp
+using var sigterm = PosixSignalRegistration.Create(PosixSignal.SIGTERM, ctx =>
+{
+    ctx.Cancel = true;
+    StopAll();               // Kill(entireProcessTree: true) on both children
+    Environment.Exit(0);
+});
+```

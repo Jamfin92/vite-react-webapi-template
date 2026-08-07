@@ -182,3 +182,22 @@ app.MapPost("/api/contact", (ContactRequest contact) =>
     errors.Count > 0 ? Results.ValidationProblem(errors)
                      : Results.Ok(new { ReceivedAt = DateTimeOffset.UtcNow }));
 ```
+
+## Step 11 — Example: pagination
+
+Real pagination is a client–server contract: the server slices (`Skip`/`Take`) and reports
+`totalPages`; the client only ever holds one page. Two decisions worth stealing:
+
+- **The page number lives in the URL** (`?page=3` via `useSearchParams`), not in `useState`
+  — it survives refresh, is shareable, and the back button pages backwards for free.
+- **No paging effect.** Changing the page changes the URL passed to `useApi`; the hook's
+  `[url]` dependency re-runs the fetch and aborts the stale one.
+
+```csharp
+var items = Packages.All.Skip((page - 1) * pageSize).Take(pageSize);
+```
+
+```tsx
+const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1)
+const result = useApi<PackagePage>(`/api/packages?page=${page}`)
+```

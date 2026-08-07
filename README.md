@@ -54,3 +54,27 @@ on the ones it can't.
 npm create vite@latest client -- --template react-ts
 cd client && npm install
 ```
+
+## Step 4 — Wire client to server
+
+The Vite dev server proxies `/api/*` to the .NET server on port 5170. Client code uses
+relative URLs and never deals with ports or CORS. This commit also adds the only
+data-fetching effect in the template: a `useApi` hook whose cleanup aborts in-flight
+requests, so a stale response can never overwrite a fresh one.
+
+```ts
+// client/vite.config.ts
+server: {
+  proxy: { '/api': 'http://localhost:5170' },
+}
+```
+
+```ts
+// client/src/lib/useApi.ts — the abort-safe fetch pattern
+useEffect(() => {
+  const controller = new AbortController()
+  fetch(url, { signal: controller.signal })
+    .then(/* ... */)
+  return () => controller.abort()
+}, [url])
+```

@@ -15,6 +15,24 @@ vite-react-webapi-template/
 └── ConsoleHost/   Launch path 2 — .NET console orchestrator (F5 in VS / VS Code)
 ```
 
+## Two ways to run it
+
+Same app, two clearly-labeled launch paths — pick whichever matches your habitat. Both
+serve the client at [http://localhost:5173](http://localhost:5173) with `/api` proxied to
+the server on 5170, and both stop cleanly with one Ctrl+C (or the IDE stop button).
+
+```bash
+# Path 1 — npm-run/ (terminal-first, JS convention)
+cd npm-run && npm install && npm run dev:all
+
+# Path 2 — ConsoleHost/ (IDE-first, .NET convention)
+dotnet run --project ConsoleHost
+#   …or open vite-react-webapi-template.sln and F5 ConsoleHost
+#   …or VS Code: Run → "ConsoleHost (client + server)"
+```
+
+Prerequisites: Node 22+, .NET 10 SDK. First run: `npm install` in `client/` too.
+
 ## Step 1 — Init the repo
 
 An empty repo, a `.gitignore` covering both ecosystems, and this README. Nothing clever —

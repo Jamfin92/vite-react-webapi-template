@@ -116,3 +116,15 @@ npx shadcn@latest init -y -b radix -p nova
 
 One trap worth recording: TypeScript 6 deprecates `baseUrl`. Older shadcn guides say to add
 it — don't. `paths` alone resolves relative to the tsconfig and builds clean.
+
+## Step 7 — Add shadcn components
+
+Each `add` copies a `.tsx` file into `src/components/ui/` — readable, editable, yours.
+Second trap: the registry retired the old react-hook-form `form` wrapper; its successor is
+the `field` family (`Field`, `FieldLabel`, `FieldError`, …), which works with any form
+approach instead of mandating one library.
+
+```bash
+npx shadcn@latest add button card carousel input label \
+  navigation-menu pagination textarea select field
+```

@@ -6,7 +6,7 @@ import { test, type Page } from '@playwright/test'
 // Screenshots are part of the docs pipeline, not the test suite — the default
 // `npm test` excludes @shots and `npm run shots` runs only these.
 
-const outDir = path.resolve(import.meta.dirname, '../../client/public/screenshots')
+const outDir = path.resolve(__dirname, '../../client/public/screenshots')
 mkdirSync(outDir, { recursive: true })
 
 const pages = [

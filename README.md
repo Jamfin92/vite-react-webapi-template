@@ -178,6 +178,8 @@ useEffect(() => {
 }, [api])
 ```
 
+![The carousel page — card slides with a position counter](client/public/screenshots/carousel.png)
+
 ## Step 10 — Example: form
 
 react-hook-form owns field state, zod owns the rules, shadcn `Field` components own the
@@ -202,6 +204,8 @@ app.MapPost("/api/contact", (ContactRequest contact) =>
                      : Results.Ok(new { ReceivedAt = DateTimeOffset.UtcNow }));
 ```
 
+![The form page — labeled fields, zod validation, server round-trip](client/public/screenshots/form.png)
+
 ## Step 11 — Example: pagination
 
 Real pagination is a client–server contract: the server slices (`Skip`/`Take`) and reports
@@ -221,6 +225,8 @@ const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1)
 const result = useApi<PackagePage>(`/api/packages?page=${page}`)
 ```
 
+![The pagination page — server-sliced cards with URL-driven page links](client/public/screenshots/pagination.png)
+
 ## Step 12 — Example: React dos & don'ts
 
 A page of don't/do pairs, mostly about `useEffect` — where React code (human- and
@@ -236,6 +242,8 @@ Ask of every useEffect:
 3. Could an event handler do it?  If yes — move it.
 ```
 
+![The dos & don'ts page — don't/do code pairs for every rule](client/public/screenshots/dos-donts.png)
+
 ## Step 13 — The bento guide
 
 The home page imports this exact file (`README.md?raw`), parses its `##` sections with a
@@ -249,6 +257,8 @@ import readmeRaw from '../../../README.md?raw'
 const guide = parseGuide(readmeRaw)
 // vite.config.ts needs: server: { fs: { allow: ['..'] } }
 ```
+
+![The bento guide — this README rendered as an animated card grid](client/public/screenshots/guide.png)
 
 ## Step 14 — Launch path 1: npm-run/
 

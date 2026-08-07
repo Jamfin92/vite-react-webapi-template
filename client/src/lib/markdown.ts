@@ -2,6 +2,7 @@ export type Block =
   | { type: 'p'; text: string }
   | { type: 'code'; lang: string; code: string }
   | { type: 'list'; items: string[] }
+  | { type: 'img'; alt: string; src: string }
 
 export type GuideSection = {
   step: number | null
@@ -69,6 +70,15 @@ export function parseGuide(raw: string): Guide {
       current = section.blocks
     } else if (line.startsWith('# ')) {
       title = line.slice(2).trim()
+    } else if (line.startsWith('![')) {
+      flush()
+      const match = /^!\[([^\]]*)\]\(([^)]+)\)/.exec(line)
+      if (match) {
+        // README paths are repo-relative for GitHub; the dev server serves
+        // client/public/* from the web root.
+        const src = match[2].replace(/^client\/public/, '')
+        current.push({ type: 'img', alt: match[1], src })
+      }
     } else if (line.startsWith('- ')) {
       paragraph.length && flush()
       list.push(line.slice(2).trim())

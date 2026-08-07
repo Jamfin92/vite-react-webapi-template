@@ -48,6 +48,17 @@ export function MarkdownBlocks({ blocks }: { blocks: Block[] }) {
             </pre>
           )
         }
+        if (block.type === 'img') {
+          return (
+            <img
+              key={i}
+              src={block.src}
+              alt={block.alt}
+              loading="lazy"
+              className="max-h-80 w-full rounded-lg border object-cover object-top"
+            />
+          )
+        }
         if (block.type === 'list') {
           return (
             <ul key={i} className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">

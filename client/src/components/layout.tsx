@@ -7,6 +7,10 @@ import {
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
 import { routes } from '@/routes'
+import {
+  NightModeToggle,
+  StyleProfilePicker,
+} from '@/components/theme-controls'
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -19,21 +23,27 @@ export function Layout() {
             vite<span className="text-muted-foreground">/</span>react
             <span className="text-muted-foreground">/</span>webapi
           </NavLink>
-          <NavigationMenu>
-            <NavigationMenuList>
-              {routes.map(({ path, label }) => (
-                <NavigationMenuItem key={path}>
-                  <NavigationMenuLink
-                    asChild
-                    data-active={pathname === path || undefined}
-                    className={navigationMenuTriggerStyle()}
-                  >
-                    <NavLink to={path}>{label}</NavLink>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
+          <div className="flex items-center gap-2">
+            <NavigationMenu>
+              <NavigationMenuList>
+                {routes.map(({ path, label }) => (
+                  <NavigationMenuItem key={path}>
+                    <NavigationMenuLink
+                      asChild
+                      data-active={pathname === path || undefined}
+                      className={navigationMenuTriggerStyle()}
+                    >
+                      <NavLink to={path}>{label}</NavLink>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+            <div className="flex items-center gap-0.5 border-l pl-2">
+              <StyleProfilePicker />
+              <NightModeToggle />
+            </div>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-10">

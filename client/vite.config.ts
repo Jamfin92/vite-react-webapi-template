@@ -12,6 +12,10 @@ export default defineConfig({
     },
   },
   server: {
+    fs: {
+      // The guide page imports ../README.md?raw from the repo root.
+      allow: ['..'],
+    },
     proxy: {
       // Anything under /api is forwarded to the ASP.NET Core server,
       // so client code can use relative URLs and never think about ports or CORS.

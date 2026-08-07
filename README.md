@@ -216,3 +216,17 @@ Ask of every useEffect:
 2. Cleanup present?               If no  — write it.
 3. Could an event handler do it?  If yes — move it.
 ```
+
+## Step 13 — The bento guide
+
+The home page imports this exact file (`README.md?raw`), parses its `##` sections with a
+60-line purpose-built parser, and renders each step as a card in an animated bento grid
+(`motion` springs, staggered entrance, hover lift). One source of truth: edit the README
+and the app's guide updates — live, under Vite HMR. A "live wire" card calls `/api/hello`
+so the guide itself proves the client–server pipe.
+
+```tsx
+import readmeRaw from '../../../README.md?raw'
+const guide = parseGuide(readmeRaw)
+// vite.config.ts needs: server: { fs: { allow: ['..'] } }
+```

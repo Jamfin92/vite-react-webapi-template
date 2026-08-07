@@ -128,3 +128,18 @@ approach instead of mandating one library.
 npx shadcn@latest add button card carousel input label \
   navigation-menu pagination textarea select field
 ```
+
+## Step 8 — App shell and navigation
+
+React Router v8 (import from `react-router` — the `-dom` package is a legacy shim that, at
+the time of writing, also pinned a vulnerable version) plus the shadcn `navigation-menu`.
+One design rule: a single `routes` array is the source of truth — the router and the nav
+menu both map over it, so a link and its route can never drift apart.
+
+```tsx
+// src/routes.tsx
+export const routes: AppRoute[] = [
+  { path: '/', label: 'Guide', Component: GuidePage },
+  // each example page adds one line here — nothing else
+]
+```

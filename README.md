@@ -143,3 +143,18 @@ export const routes: AppRoute[] = [
   // each example page adds one line here — nothing else
 ]
 ```
+
+## Step 9 — Example: carousel
+
+The shadcn carousel wraps embla-carousel. The page adds a "slide X of Y" counter, which
+demonstrates a *correct* `useEffect`: embla is an external system, so subscribing to its
+`select` event — with cleanup — is exactly what effects exist for.
+
+```tsx
+useEffect(() => {
+  if (!api) return
+  const onSelect = () => setCurrent(api.selectedScrollSnap() + 1)
+  api.on('select', onSelect)
+  return () => { api.off('select', onSelect) }
+}, [api])
+```

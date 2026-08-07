@@ -24,3 +24,22 @@ the point is that the first commit is readable and every later commit stays that
 git init -b main
 # .gitignore: node_modules/, dist/, bin/, obj/, .vs/
 ```
+
+## Step 2 — Scaffold the server
+
+`dotnet new web` gives the smallest possible ASP.NET Core app: a `Program.cs` you can read
+in one breath. Two deliberate changes: every endpoint lives under `/api` (so the client can
+proxy by prefix), and the dev port is pinned to `5170` so tooling never has to guess.
+
+```bash
+dotnet new web -o server --name Server
+```
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet("/api/hello", () => new { Message = "Hello from ASP.NET Core minimal API" });
+
+app.Run();
+```

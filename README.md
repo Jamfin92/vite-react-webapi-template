@@ -230,3 +230,20 @@ import readmeRaw from '../../../README.md?raw'
 const guide = parseGuide(readmeRaw)
 // vite.config.ts needs: server: { fs: { allow: ['..'] } }
 ```
+
+## Step 14 — Launch path 1: npm-run/
+
+The JavaScript-native way to start everything, in a folder named by JavaScript convention
+(kebab-case). `concurrently` runs Vite and `dotnet watch` side by side with prefixed,
+color-coded output, and `--kill-others` means one Ctrl+C stops both.
+
+```bash
+cd npm-run
+npm install   # once
+npm run dev:all
+```
+
+```json
+"dev:all": "concurrently -n client,server -c cyan,magenta --kill-others \
+  \"npm --prefix ../client run dev\" \"dotnet watch --project ../server\""
+```

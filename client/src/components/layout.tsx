@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/navigation-menu'
 import { routes } from '@/routes'
 import {
-  NightModeToggle,
+  DisplayModePicker,
   StyleProfilePicker,
 } from '@/components/theme-controls'
 
@@ -41,7 +41,7 @@ export function Layout() {
             </NavigationMenu>
             <div className="flex items-center gap-0.5 border-l pl-2">
               <StyleProfilePicker />
-              <NightModeToggle />
+              <DisplayModePicker />
             </div>
           </div>
         </div>

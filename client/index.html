@@ -6,16 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>client</title>
     <script>
-      // Apply persisted style profile and night mode before first paint.
+      // Apply persisted style profile and display mode before first paint.
+      // Mirrors src/lib/theme.ts (resolveDisplayMode/applyResolvedMode).
       ;(function () {
         var profile = localStorage.getItem('style-profile')
         if (profile && profile !== 'default')
           document.documentElement.dataset.theme = profile
-        var night = localStorage.getItem('night-mode')
-        if (
-          night === 'dark' ||
-          (!night && matchMedia('(prefers-color-scheme: dark)').matches)
-        )
+        var modes = ['day', 'noon', 'evening', 'night']
+        var mode
+        if (localStorage.getItem('display-auto') === 'on') {
+          var hours = new Date().getHours()
+          var slot = hours >= 7 && hours < 19 ? 'day' : 'night'
+          mode = localStorage.getItem('display-auto-' + slot)
+          if (modes.indexOf(mode) < 0) mode = slot
+        } else {
+          mode = localStorage.getItem('display-mode')
+          if (modes.indexOf(mode) < 0)
+            mode = matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'night'
+              : 'day'
+        }
+        document.documentElement.dataset.mode = mode
+        if (mode === 'evening' || mode === 'night')
           document.documentElement.classList.add('dark')
       })()
     </script>

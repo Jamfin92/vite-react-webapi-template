@@ -33,12 +33,29 @@ function HoverPopover({
   contentClassName?: string
   children: React.ReactNode
 }) {
+  // Closing is delayed so the pointer can cross the sideOffset gap between
+  // the trigger and the content without the menu unmounting mid-travel.
+  const closeTimer = React.useRef<number | null>(null)
+
+  const cancelClose = () => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current)
+      closeTimer.current = null
+    }
+  }
+  const openNow = () => {
+    cancelClose()
+    onOpenChange(true)
+  }
+  const scheduleClose = () => {
+    cancelClose()
+    closeTimer.current = window.setTimeout(() => onOpenChange(false), 200)
+  }
+  React.useEffect(() => cancelClose, [])
+
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={onOpenChange}>
-      <div
-        onMouseEnter={() => onOpenChange(true)}
-        onMouseLeave={() => onOpenChange(false)}
-      >
+      <div onMouseEnter={openNow} onMouseLeave={scheduleClose}>
         <PopoverPrimitive.Trigger asChild>{trigger}</PopoverPrimitive.Trigger>
         <PopoverPrimitive.Content
           align="end"
